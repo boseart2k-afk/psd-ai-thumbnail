@@ -42,7 +42,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID) {
     return TRUE;
 }
 
-extern "C" HRESULT __declspec(dllexport) WINAPI DllGetClassObject(
+STDAPI DllGetClassObject(
     REFCLSID clsid, REFIID riid, void** ppv) {
     if (clsid != CLSID_PsdAiThumbnailProvider) return CLASS_E_CLASSNOTAVAILABLE;
     auto* factory = new (std::nothrow) ClassFactory();
@@ -51,7 +51,7 @@ extern "C" HRESULT __declspec(dllexport) WINAPI DllGetClassObject(
     factory->Release();
     return hr;
 }
-extern "C" HRESULT __declspec(dllexport) WINAPI DllCanUnloadNow() {
+STDAPI DllCanUnloadNow() {
     return S_FALSE; // Keep the in-process handler loaded; production version will track locks.
 }
 
@@ -74,7 +74,7 @@ static void DeleteTree(const std::wstring& subKey) {
     RegDeleteTreeW(HKEY_CURRENT_USER, subKey.c_str());   // missing key is fine
 }
 
-extern "C" HRESULT __declspec(dllexport) WINAPI DllRegisterServer() {
+STDAPI DllRegisterServer() {
     wchar_t path[MAX_PATH] = {};
     if (!GetModuleFileNameW(g_module, path, MAX_PATH)) return HRESULT_FROM_WIN32(GetLastError());
 
@@ -91,7 +91,7 @@ extern "C" HRESULT __declspec(dllexport) WINAPI DllRegisterServer() {
     return hr;
 }
 
-extern "C" HRESULT __declspec(dllexport) WINAPI DllUnregisterServer() {
+STDAPI DllUnregisterServer() {
     for (const wchar_t* ext : kExtensions)
         DeleteTree(std::wstring(L"Software\\Classes\\") + ext + L"\\ShellEx\\" + kThumbHandlerId);
     DeleteTree(std::wstring(L"Software\\Classes\\CLSID\\") + kClsidStr);
