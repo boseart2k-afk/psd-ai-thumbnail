@@ -1,0 +1,13 @@
+Windows Registry Editor Version 5.00
+
+; Manual alternative to "regsvr32 PsdAiThumbnailProvider.dll".
+; Replace FULL_PATH_TO_DLL with the absolute DLL path (use doubled backslashes).
+[HKEY_CURRENT_USER\Software\Classes\CLSID\{7B42D8A1-9F31-4E2A-916D-5B22408C1173}\InprocServer32]
+@="FULL_PATH_TO_DLL"
+"ThreadingModel"="Apartment"
+
+[HKEY_CURRENT_USER\Software\Classes\.psd\ShellEx\{E357FCCD-A995-4576-B01F-234630154E96}]
+@="{7B42D8A1-9F31-4E2A-916D-5B22408C1173}"
+
+[HKEY_CURRENT_USER\Software\Classes\.ai\ShellEx\{E357FCCD-A995-4576-B01F-234630154E96}]
+@="{7B42D8A1-9F31-4E2A-916D-5B22408C1173}"
